@@ -6,6 +6,7 @@
 <title>Aminata &amp; Soumaïla – Mariage traditionnel</title>
 <meta name="description" content="Vous êtes invités au mariage traditionnel d'Aminata & Soumaïla à Wayalghin.">
 <meta property="og:title" content="Aminata & Soumaïla – Mariage traditionnel">
+<meta property="og:image" content="https://mohamedtpsb16-debug.github.io/invitation-aminata-soumaila/img/fond.jpg">
 <meta property="og:description" content="Cérémonie de dot à 10h00 · Réception à 12h00 · Wayalghin">
 <meta name="theme-color" content="#f7efe8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,9 +32,9 @@
   section{position:relative;z-index:2;text-align:center;padding:0 28px}
 
   /* noix de cola */
-  .kola{display:block;width:100%;height:auto;position:relative;z-index:1}
-  .kola.top{margin-bottom:-40px}
-  .kola.bottom{margin-top:-30px;transform:scaleY(-1)}
+  .kola{display:block;width:100%;height:270px;object-fit:cover;position:relative;z-index:1}
+  .kola.top{margin-bottom:0;object-position:center 40%}
+  .kola.bottom{margin-top:0;object-position:center 70%}
   .torn{position:relative;z-index:2;display:block;width:100%;height:40px;margin-top:-40px}
   .torn.b{margin-top:0;margin-bottom:-40px;transform:scaleY(-1)}
 
@@ -58,7 +59,7 @@
     color:#fff;font-family:"Playfair Display",serif;font-size:1.5rem;padding-bottom:6px}
   .year{font-size:1.7rem;margin-top:6px}
 
-  .bouquet{width:230px;margin:30px auto -30px;display:block}
+  .bouquet{width:220px;height:auto;margin:34px auto 6px;display:block}
   .prog-h{font-family:"Playfair Display",serif;font-weight:900;font-size:2.4rem;position:relative;z-index:3;
     text-shadow:0 0 8px var(--cream),0 0 14px var(--cream)}
 
@@ -66,6 +67,7 @@
     background:rgba(255,255,255,.55);backdrop-filter:blur(2px)}
   .item h3{font-family:"Playfair Display",serif;font-weight:700;font-size:1.35rem;margin:6px 0 10px}
   .item .ic{width:70px;height:56px;margin:0 auto;display:block}
+  .item .ic.hands{width:110px;height:auto}
   .clock{width:26px;height:26px;display:block;margin:0 auto 6px}
   .hour{font-family:"Playfair Display",serif;font-weight:700;font-size:1.25rem}
   .lieu{font-size:1.3rem;margin-top:4px}
@@ -119,7 +121,7 @@
 <main class="card" id="card">
 
   <!-- Noix de cola (haut) -->
-  <svg class="kola top" viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice" id="kolaTop"></svg>
+  <img class="kola top" src="img/fond.jpg" alt="Djembés, pagne et alliances">
   <svg class="torn" viewBox="0 0 480 40" preserveAspectRatio="none"><path d="M0 40 V18 C20 10 35 26 55 16 S95 6 115 18 160 28 185 14 230 6 255 20 300 26 330 12 380 8 405 22 455 20 480 10 V40Z" fill="#fbf6ef"/></svg>
 
   <!-- Taches aquarelle -->
@@ -158,12 +160,12 @@
     </div>
 
     <!-- Bouquet de roses -->
-    <svg class="bouquet reveal" viewBox="0 0 240 170" id="bouquet"></svg>
+    <img class="bouquet reveal" src="img/bouquet.webp" alt="Bouquet de roses">
     <h2 class="prog-h reveal">Programme</h2>
 
     <div class="prog reveal">
       <div class="item">
-        <svg class="ic" viewBox="0 0 80 60"><use href="#hands"/></svg>
+        <img class="ic hands" src="img/mains.webp" alt="Mains unies">
         <h3>Cérémonie de dot</h3>
         <svg class="clock" viewBox="0 0 26 26"><use href="#clk"/></svg>
         <p class="hour">10h00</p>
@@ -189,7 +191,7 @@
   </section>
 
   <svg class="torn b" viewBox="0 0 480 40" preserveAspectRatio="none"><path d="M0 40 V18 C20 10 35 26 55 16 S95 6 115 18 160 28 185 14 230 6 255 20 300 26 330 12 380 8 405 22 455 20 480 10 V40Z" fill="#fbf6ef"/></svg>
-  <svg class="kola bottom" viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice" id="kolaBot"></svg>
+  <img class="kola bottom" src="img/fond.jpg" alt="">
   <footer></footer>
 </main>
 
@@ -294,37 +296,7 @@ document.getElementById("calBtn").onclick=()=>{
   a.download="mariage-aminata-soumaila.ics";a.click();
 };
 
-/* Noix de cola dessinées */
-function kola(id,seed){
-  const svg=document.getElementById(id);let r=seed;
-  const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
-  let h='<rect width="480" height="230" fill="#d9c6a8"/>';
-  for(let y=-10;y<250;y+=34){
-    for(let x=-10;x<500;x+=38){
-      const cx=x+rnd()*20,cy=y+rnd()*16,rx=20+rnd()*8,ry=15+rnd()*6,rot=rnd()*180;
-      const red=rnd()<.28, g=red?"nutR":"nutW", s=red?"#4a0718":"#9b8160";
-      h+=`<g transform="rotate(${rot} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${g})" stroke="${s}" stroke-width=".8"/>`+
-         `<path d="M${cx-rx*.7} ${cy} Q${cx} ${cy+ry*.35} ${cx+rx*.7} ${cy}" stroke="${s}" stroke-width="1" fill="none" opacity=".6"/></g>`;
-    }
-  }
-  svg.innerHTML=h;
-}
-kola("kolaTop",7);kola("kolaBot",21);
 
-/* Bouquet de roses */
-(function(){
-  const b=document.getElementById("bouquet");
-  const rose=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">
-    <circle r="20" fill="url(#rose)"/>
-    <path d="M-12 -4 C-10 -16 10 -16 12 -4 M-8 2 C-6 -8 8 -8 8 2 M-4 6 C-4 -2 5 -2 4 6 M-14 6 C-8 16 8 16 14 6" stroke="#5e0816" stroke-width="1.4" fill="none"/></g>`;
-  const leaf=(x,y,rot,s)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><use href="#palm" width="100" height="120" x="-50" y="-110"/></g>`;
-  let h="";
-  h+=leaf(60,110,-55,.8)+leaf(180,110,55,.8)+leaf(120,95,0,.9)+leaf(85,100,-25,.75)+leaf(155,100,25,.75);
-  h+=`<g fill="#f3ece2" stroke="#cdb497" stroke-width=".8"><circle cx="72" cy="70" r="7"/><circle cx="168" cy="66" r="6"/><circle cx="150" cy="40" r="5"/><circle cx="92" cy="42" r="5"/></g>`;
-  h+=`<g fill="#8e0b1f"><circle cx="60" cy="92" r="3"/><circle cx="66" cy="98" r="2.5"/><circle cx="182" cy="90" r="3"/><circle cx="176" cy="98" r="2.5"/><circle cx="100" cy="120" r="2.5"/><circle cx="140" cy="122" r="2.5"/></g>`;
-  h+=rose(95,92,1.05)+rose(145,90,1)+rose(120,72,1.25)+rose(120,115,.9)+rose(78,112,.7)+rose(162,112,.7);
-  b.innerHTML=h;
-})();
 
 /* Ouverture + animations */
 function openCard(){document.getElementById("intro").classList.add("hide");}
