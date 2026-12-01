@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aminata &amp; Soumaïla – Mariage traditionnel</title>
-<meta name="description" content="Vous êtes invités au mariage traditionnel d'Aminata & Soumaïla à Wayalghin.">
-<meta property="og:title" content="Aminata & Soumaïla – Mariage traditionnel">
+<title>Soumaïla &amp; Aminata – Mariage traditionnel</title>
+<meta name="description" content="Vous êtes invités au mariage traditionnel de Soumaïla & Aminata à Wayalghin.">
+<meta property="og:title" content="Soumaïla & Aminata – Mariage traditionnel">
 <meta property="og:image" content="https://mohamedtpsb16-debug.github.io/aminata-soumaila/img/fond.jpg">
 <meta property="og:description" content="Cérémonie de dot à 10h00 · Réception à 12h00 · Wayalghin">
 <meta name="theme-color" content="#f7efe8">
@@ -113,8 +113,8 @@
 
 <!-- Écran d'ouverture -->
 <div id="intro" onclick="openCard()">
-  <div class="seal">A&amp;S</div>
-  <div class="script">Aminata &amp; Soumaïla</div>
+  <div class="seal">S&amp;A</div>
+  <div class="script">Soumaïla &amp; Aminata</div>
   <p>Touchez pour ouvrir l'invitation</p>
 </div>
 
@@ -140,7 +140,7 @@
     <p class="script au reveal">Au</p>
     <h2 class="title reveal">MARIAGE<br>TRADITIONNEL</h2>
     <p class="script de reveal">De</p>
-    <p class="script names reveal">Aminata <span class="amp">&amp;</span> Soumaïla</p>
+    <p class="script names reveal">Soumaïla <span class="amp">&amp;</span> Aminata</p>
     <p class="text reveal">Parce que ce moment est précieux pour nous et nos familles, dans la joie et le respect de nos traditions, nous serions honorés de vous compter parmi nous.</p>
 
     <h3 class="date-h reveal">DATE</h3>
@@ -187,7 +187,7 @@
     </div>
 
     <p class="script closing reveal">Au plaisir de célébrer ce moment<br>avec vous.</p>
-    <p class="script sign reveal">Aminata &amp; Soumaïla</p>
+    <p class="script sign reveal">Soumaïla &amp; Aminata</p>
   </section>
 
   <svg class="torn b" viewBox="0 0 480 40" preserveAspectRatio="none"><path d="M0 40 V18 C20 10 35 26 55 16 S95 6 115 18 160 28 185 14 230 6 255 20 300 26 330 12 380 8 405 22 455 20 480 10 V40Z" fill="#fbf6ef"/></svg>
@@ -287,13 +287,13 @@ document.getElementById("calBtn").onclick=()=>{
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Invitation//FR","BEGIN:VEVENT",
     `UID:aminata-soumaila-${ds}@invitation`,`DTSTAMP:${ds}T000000Z`,
     `DTSTART:${ds}T${p(EVENT.heureDot)}0000Z`,`DTEND:${ds}T${p(EVENT.heureReception+5)}0000Z`,
-    "SUMMARY:Mariage traditionnel d'Aminata & Soumaïla",
+    "SUMMARY:Mariage traditionnel de Soumaïla & Aminata",
     `LOCATION:${EVENT.lieu}`,
     `DESCRIPTION:Cérémonie de dot à ${EVENT.heureDot}h00 – Réception à ${EVENT.heureReception}h00`,
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
-  a.download="mariage-aminata-soumaila.ics";a.click();
+  a.download="mariage-soumaila-aminata.ics";a.click();
 };
 
 
